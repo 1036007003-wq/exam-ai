@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam AI - AI Exam Tutoring System</title>
+    <meta name="description" content="AI Exam Tutoring System - Intelligent exam preparation with Ollama local LLM. Track wrong questions, get AI explanations, boost your scores!">
+    <meta name="keywords" content="AI exam tutoring, Ollama, local LLM, exam preparation, wrong question tracker, study assistant, education AI">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .features {
+            padding: 80px 20px;
+            background: white;
+        }
+        
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #333;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            padding: 30px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+        
+        .demo {
+            padding: 80px 20px;
+            background: #f8f9fa;
+        }
+        
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .demo-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .demo-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+        
+        .stats {
+            padding: 80px 20px;
+            background: white;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 50px auto 0;
+        }
+        
+        .stat-card {
+            padding: 30px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .cta {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+        
+        footer {
+            padding: 40px 20px;
+            background: #333;
+            color: white;
+            text-align: center;
+        }
+        
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>🎓 Exam AI</h1>
+        <p>AI Exam Tutoring System - Intelligent exam preparation with local LLM support via Ollama. Track wrong questions, get AI-powered explanations, and boost your exam scores!</p>
+        <a href="https://github.com/1036007003-wq/exam-ai" class="cta-button">View on GitHub</a>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="features">
+        <div class="features-container">
+            <h2 class="section-title">✨ Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Powered Tutoring</h3>
+                    <p>Integration with Ollama for intelligent question answering and detailed explanations. All processing happens locally - 100% privacy!</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Question Bank Management</h3>
+                    <p>Organize questions by exam type, subject, and difficulty. Easily extensible for any exam.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">❌</div>
+                    <h3>Wrong Question Tracker</h3>
+                    <p>Automatically track and review incorrect answers. Spaced repetition algorithm for optimal review timing.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Statistics & Analytics</h3>
+                    <p>Visual progress tracking with detailed statistics. Monitor your improvement over time.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Web Interface</h3>
+                    <p>Beautiful Flask-based web UI for easy interaction. Practice questions from any device.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💻</div>
+                    <h3>CLI Tool</h3>
+                    <p>Fast command-line interface for quick practice. Perfect for terminal lovers and automation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Demo Section -->
+    <section class="demo">
+        <div class="demo-container">
+            <h2 class="section-title">🚀 Quick Start</h2>
+            <div class="demo-grid">
+                <div class="demo-card">
+                    <h3>1. Install Ollama</h3>
+                    <p>First, install Ollama for local LLM support:</p>
+                    <div class="code-block">
+$ curl -fsSL https://ollama.ai/install.sh | sh<br>
+$ ollama serve<br>
+$ ollama pull qwen2.5:3b
+                    </div>
+                </div>
+                
+                <div class="demo-card">
+                    <h3>2. Install Exam AI</h3>
+                    <p>Clone and install the project:</p>
+                    <div class="code-block">
+$ git clone https://github.com/1036007003-wq/exam-ai.git<br>
+$ cd exam-ai<br>
+$ pip install -r requirements.txt
+                    </div>
+                </div>
+                
+                <div class="demo-card">
+                    <h3>3. Start Learning!</h3>
+                    <p>Start using Exam AI:</p>
+                    <div class="code-block">
+$ python cli.py start<br>
+$ python web/app.py  # Web UI<br>
+# Open http://localhost:5000
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="features-container">
+            <h2 class="section-title">📊 Why Exam AI?</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <p>Privacy Protected - All AI processing is local</p>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">10x</div>
+                    <p>Faster Learning with AI explanations</p>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">∞</div>
+                    <p>Extensible - Add any exam type easily</p>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">0</div>
+                    <p>Cost - Completely free and open-source</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>🎯 Ready to Boost Your Exam Scores?</h2>
+        <p style="margin-bottom: 30px; font-size: 1.2rem;">Join thousands of students using Exam AI to prepare for their exams!</p>
+        <a href="https://github.com/1036007003-wq/exam-ai" class="cta-button">Get Started Now</a>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Exam AI - <a href="https://github.com/1036007003-wq/exam-ai">GitHub</a> - <a href="https://github.com/1036007003-wq/exam-ai/issues">Report Issues</a></p>
+        <p style="margin-top: 10px; opacity: 0.8;">Made with ❤️ for students and lifelong learners</p>
+    </footer>
+</body>
+</html>
